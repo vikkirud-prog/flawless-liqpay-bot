@@ -1160,17 +1160,15 @@ def amount_menu():
         one_time_keyboard=True,
     )
 
-    for left_amount, right_amount in (
-        ("150", "490"),
-        ("552", "790"),
-        ("680", "1272"),
-        ("792", "990"),
-        ("1080", "690"),
+    for amounts in (
+        ("150",),
+        ("690", "621"),
+        ("890", "801"),
+        ("990", "891"),
+        ("590", "531"),
+        ("1590", "1431"),
     ):
-        markup.row(
-            telebot.types.KeyboardButton(left_amount),
-            telebot.types.KeyboardButton(right_amount),
-        )
+        markup.row(*(telebot.types.KeyboardButton(amount) for amount in amounts))
 
     return markup
 
@@ -5333,17 +5331,15 @@ def amount_menu():
         one_time_keyboard=True,
     )
 
-    for left_amount, right_amount in (
-        ("150", "490"),
-        ("552", "790"),
-        ("680", "1272"),
-        ("792", "990"),
-        ("1080", "690"),
+    for amounts in (
+        ("150",),
+        ("690", "621"),
+        ("890", "801"),
+        ("990", "891"),
+        ("590", "531"),
+        ("1590", "1431"),
     ):
-        markup.row(
-            telebot.types.KeyboardButton(left_amount),
-            telebot.types.KeyboardButton(right_amount),
-        )
+        markup.row(*(telebot.types.KeyboardButton(amount) for amount in amounts))
 
     return markup
 
@@ -8660,17 +8656,15 @@ def amount_menu():
         one_time_keyboard=True,
     )
 
-    for left_amount, right_amount in (
-        ("150", "490"),
-        ("552", "790"),
-        ("680", "1272"),
-        ("792", "990"),
-        ("1080", "690"),
+    for amounts in (
+        ("150",),
+        ("690", "621"),
+        ("890", "801"),
+        ("990", "891"),
+        ("590", "531"),
+        ("1590", "1431"),
     ):
-        markup.row(
-            telebot.types.KeyboardButton(left_amount),
-            telebot.types.KeyboardButton(right_amount),
-        )
+        markup.row(*(telebot.types.KeyboardButton(amount) for amount in amounts))
 
     return markup
 
