@@ -3294,10 +3294,12 @@ def store_prepare_items(
     subtotal = Decimal("0")
     total = Decimal("0")
 
-    for item in prepared:
+    for index, item in enumerate(prepared):
 
         original_price = item["original_price"]
-        item["price"] = original_price.quantize(Decimal("0.01"))
+        discount_percent = Decimal("10") if len(prepared) >= 3 or (len(prepared) == 2 and index == 1) else Decimal("0")
+        item["discount_percent"] = discount_percent
+        item["price"] = (original_price * (Decimal("1") - discount_percent / Decimal("100"))).quantize(Decimal("0.01"), rounding="ROUND_HALF_UP")
         subtotal += original_price
         total += item["price"]
 
@@ -3311,7 +3313,7 @@ def store_checkout_reference(
     promo_code: str = "",
 ) -> str:
 
-    normalized_items = sorted(
+    normalized_items = (
         [
             {
                 "id": str(item.get("id") or ""),
@@ -3319,14 +3321,14 @@ def store_checkout_reference(
                 "color": str(item.get("color") or "").strip(),
             }
             for item in requested_items or []
-        ],
-        key=lambda item: (item["id"], item["size"], item["color"]),
+        ]
     )
     fingerprint = json.dumps(
         {
             "phone": customer["phone"],
             "delivery": delivery,
             "items": normalized_items,
+            "pricing_version": "quantity-discount-2026-12-01",
             "payment_type": payment_type,
             "promo_code": promo_code,
             "window": int(time.time() // 1800),
@@ -10288,6 +10290,7 @@ if __name__ == "__main__":
     print(f"Flawless LiqPay bot запущен на порту {PORT}")
 
     app.run(host="0.0.0.0", port=PORT)
+
 
 
 
